@@ -6,10 +6,12 @@ A buildless, read-only website. The HTML, CSS, images, PDFs and CSV are ready to
 
 From this directory, run `python3 -m http.server 8000` and open [http://localhost:8000/](http://localhost:8000/).
 
-## Deploy on GitHub Pages
+## Publish with GitHub Pages
 
-1. Put the contents of this folder in the root of a GitHub repository, including `.nojekyll`.
-2. In the repository’s **Settings → Pages**, choose **Deploy from a branch**, then select the branch containing the site and **/ (root)**.
-3. Use the Pages URL to open the overview and direct links such as `/REPOSITORY/canvas/` and `/REPOSITORY/guides/#reader`.
+1. Push the site to the `main` branch of a GitHub repository. If starting from the ZIP, extract its contents to the repository root. Keep `.github/workflows/pages.yml`, `.nojekyll`, and `index.html` in their original locations.
+2. In GitHub, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+3. For the first deployment, open **Actions → Deploy to GitHub Pages**, select **Run workflow**, and choose `main`. Open the Pages URL shown in the deployment after it succeeds.
 
-Each route is a physical directory with an `index.html`. Relative links support both repository subpaths and root domains. The resource inventory opens external publisher pages only when a visitor follows a link.
+Future pushes to `main` trigger deployment automatically. The workflow stages the static pages and assets in a temporary directory before uploading them to Pages.
+
+Each route is a physical directory with an `index.html`. Relative links support both repository subpaths and root domains, including links such as `/REPOSITORY/guides/index.html#reader`. The resource inventory opens external publisher pages only when a visitor follows a link.
